@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center text-success mb-4">🌿 Upload or Capture Leaf</h2>
+
+<div class="row">
+
+    <!-- Upload Section -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 shadow">
+            <h5 class="text-success">Upload Image</h5>
+            <form action="/predict_upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" class="form-control mb-3" required>
+                <button type="submit" class="btn btn-success w-100">
+                    🔍 Predict
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Camera Section -->
+    <div class="col-md-6">
+        <div class="card p-4 shadow text-center">
+
+            <h5 class="text-success">Live Camera</h5>
+
+            <!-- Camera Logo Button -->
+            <button id="startCameraBtn" class="btn btn-outline-primary">
+                📷 Start Camera
+            </button>
+
+            <!-- Video Preview (Hidden Initially) -->
+            <video id="video" width="100%" class="mt-3 rounded" 
+                   style="display:none;" autoplay></video>
+
+            <!-- Capture Button (Hidden Initially) -->
+            <button id="captureBtn" 
+                    class="btn btn-warning mt-3" 
+                    style="display:none;">
+                📸 Capture
+            </button>
+
+            <form id="liveForm" action="/predict_live" method="post">
+                <input type="hidden" name="image" id="imageInput">
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+let stream;
+
+const startBtn = document.getElementById("startCameraBtn");
+const video = document.getElementById("video");
+const captureBtn = document.getElementById("captureBtn");
+
+startBtn.addEventListener("click", async () => {
+
+    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+
+    video.srcObject = stream;
+
+    video.style.display = "block";
+    captureBtn.style.display = "inline-block";
+    startBtn.style.display = "none";
+});
+
+captureBtn.addEventListener("click", () => {
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    const imageData = canvas.toDataURL("image/jpeg");
+
+    document.getElementById("imageInput").value = imageData;
+
+    // Stop camera after capture
+    stream.getTracks().forEach(track => track.stop());
+
+    document.getElementById("liveForm").submit();
+});
+
+</script>
+
+{% endblock %}

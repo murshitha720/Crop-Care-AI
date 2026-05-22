@@ -1,0 +1,31 @@
+body {
+    background: linear-gradient(to right, #e8f5e9, #ffffff);
+}
+
+.navbar {
+    border-bottom: 4px solid #1b5e20;
+}
+
+.card {
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.btn-success {
+    border-radius: 30px;
+}
+
+.hero-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.big-title {
+    font-size: 50px;
+    font-weight: bold;
+    color: #1b5e20;
+}

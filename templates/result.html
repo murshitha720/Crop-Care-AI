@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="text-success text-center">🌿 Prediction Result</h2>
+
+    <div class="text-center mt-3">
+        <img src="/static/uploads/{{ image_name }}" 
+             class="img-fluid rounded" width="300">
+    </div>
+
+    <div class="mt-4">
+
+        <h4>Disease: 
+            <span class="text-danger">{{ disease }}</span>
+        </h4>
+
+        <h5>Confidence: {{ confidence }}%</h5>
+
+        <hr>
+
+        {% if info.status == "Healthy" %}
+
+            <div class="alert alert-success">
+                🎉 Your plant is healthy!
+            </div>
+
+            <p><strong>Maintenance Tips:</strong></p>
+            <p>{{ info.prevention }}</p>
+
+        {% else %}
+
+            <h5>Description</h5>
+            <p>{{ info.description }}</p>
+
+            <h5>Symptoms</h5>
+            <p>{{ info.symptoms }}</p>
+
+            <h5>Recommended Solution</h5>
+            <p>{{ info.recommended_solution }}</p>
+
+            <h5>Prevention</h5>
+            <p>{{ info.prevention }}</p>
+
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-success">🏠 Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+[
+]
