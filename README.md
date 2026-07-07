@@ -1,28 +1,28 @@
-# 🌱 Crop Care AI – Plant Disease Detection
+# Crop Care AI – Plant Disease Detection
 
 An AI-powered web application that detects plant leaf diseases using Deep Learning.
 
 ---
 
-## 🚀 Problem Statement
+## Problem Statement
 
 Farmers struggle to identify plant diseases at early stages.
 Manual inspection is time-consuming and inaccurate.
 
 ---
 
-## 💡 Solution
+##  Solution
 
 Crop Care AI uses a trained CNN model to:
 
-* 📷 Accept leaf image
-* 🤖 Predict disease class
-* 📊 Show confidence score
-* 🌿 Display disease details & solution
+*  Accept leaf image
+*  Predict disease class
+*  Show confidence score
+*  Display disease details & solution
 
 ---
 
-## 🧠 Model Details
+##  Model Details
 
 * Model Type: Convolutional Neural Network (CNN)
 * Total Classes: 38
@@ -43,7 +43,7 @@ Crop Care AI uses a trained CNN model to:
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 CropCareAI/
 │
@@ -59,17 +59,17 @@ CropCareAI/
 
 ---
 
-## ⚙ Installation & Setup
+##  Installation & Setup
 
-### 1️⃣ Clone the repository
+###  Clone the repository
 
-git clone <your-repo-link>
+git clone "https://github.com/murshitha720/"
 
 cd CropCareAI
 
 ---
 
-### 2️⃣ Create Virtual Environment (Recommended)
+###  Create Virtual Environment (Recommended)
 
 python -m venv venv
 
@@ -77,19 +77,19 @@ venv\Scripts\activate
 
 ---
 
-### 3️⃣ Install Dependencies
+###  Install Dependencies
 
 pip install -r requirements.txt
 
 ---
 
-### 4️⃣ Run FastAPI Server
+###  Run FastAPI Server
 
 uvicorn main:app --reload
 
 ---
 
-## 🌍 Access Application
+## Access Application
 
 Open browser:
 
@@ -97,7 +97,7 @@ http://127.0.0.1:8000
 
 ---
 
-## 📊 How Prediction Works
+##  How Prediction Works
 
 1. Image resized to 224x224
 2. Normalized (pixel / 255)
@@ -108,7 +108,7 @@ http://127.0.0.1:8000
 
 ---
 
-## 🔥 Features
+##  Features
 
 ✔ Real-time disease prediction
 ✔ Confidence score display
@@ -118,21 +118,21 @@ http://127.0.0.1:8000
 
 ---
 
-## 🚫 Important Note
+##  Important Note
 
 Dataset folder is NOT required to run the project.
 Only the trained .h5 model file is needed.
 
 ---
 
-## 👨‍💻 Developed By
+##  Developed By
 
 M.Murshitha Sheerin
 Computer Science Engineer
 
 ---
 
-## 🌾 Future Improvements
+##  Future Improvements
 
 * Mobile app integration
 * Live camera detection
@@ -141,4 +141,4 @@ Computer Science Engineer
 
 ---
 
-✨ Thank you for reviewing Crop Care AI!
+ Thank you for reviewing Crop Care AI!
